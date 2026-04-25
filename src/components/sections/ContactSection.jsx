@@ -29,7 +29,7 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="bg-[#0A0A0A] border border-[#222] rounded-xl overflow-hidden shadow-[0_0_50px_rgba(0,229,255,0.05)]"
+          className="bg-[#0A0A0A] border border-[#222] rounded-xl overflow-hidden shadow-[0_0_20px_rgba(0,229,255,0.05)] md:shadow-[0_0_50px_rgba(0,229,255,0.05)]"
         >
           {/* Terminal Header */}
           <div className="bg-[#111] border-b border-[#222] px-4 py-3 flex items-center gap-2">
@@ -50,24 +50,24 @@ export default function ContactSection() {
               <span className="text-white">:</span>
               <span className="text-accent">~</span>
               <span className="text-white">$ </span>
-              <span className="text-gray-300">{text}</span>
+              <span className="text-gray-200 font-bold">{text}</span>
               <motion.span 
                 animate={{ opacity: [1, 0] }}
-                transition={{ repeat: Infinity, duration: 0.8 }}
-                className="inline-block w-2 h-5 bg-accent ml-1 align-middle"
+                transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
+                className="inline-block w-2.5 h-5 bg-accent ml-1 align-middle shadow-[0_0_10px_rgba(0,229,255,0.8)]"
               />
             </div>
 
             <div className="space-y-6 text-gray-400">
-              <p className="text-xl text-white font-sans font-bold">Initiating connection protocol...</p>
-              <p className="font-sans text-lg leading-relaxed max-w-2xl">
-                Ready to build something exceptional? I'm currently open for new opportunities, freelance projects, and collaborations.
+              <h3 className="text-2xl md:text-3xl text-white font-sans font-bold tracking-tight">Ready to build something exceptional?</h3>
+              <p className="font-sans text-lg md:text-xl leading-relaxed max-w-2xl text-gray-300">
+                I'm currently open for new opportunities, freelance projects, and collaborations. Let's engineer your next digital experience.
               </p>
               
-              <div className="pt-8 border-t border-[#222] flex flex-wrap gap-4">
-                <a href="mailto:hello@example.com" className="group relative px-6 py-3 bg-white text-black font-bold font-sans rounded-sm hover:bg-accent transition-colors flex items-center gap-2 overflow-hidden">
-                  <span className="relative z-10">Initialize Contract</span>
-                  <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
+              <div className="pt-10 border-t border-[#222] flex flex-wrap gap-4 mt-4">
+                <a href="mailto:hello@example.com" className="btn-premium">
+                  <span className="relative z-10 font-bold tracking-wide text-white">Initialize Contract</span>
+                  <ArrowRight className="w-5 h-5 relative z-10 group-hover:translate-x-1 transition-transform text-white" />
                 </a>
               </div>
             </div>

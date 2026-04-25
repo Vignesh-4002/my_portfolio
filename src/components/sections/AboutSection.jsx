@@ -23,28 +23,28 @@ export default function AboutSection() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <p className="text-accent text-sm font-bold tracking-[0.2em] uppercase mb-4">About Me</p>
-            <h2 className="font-display text-5xl md:text-7xl font-bold mb-8 leading-tight">
+            <p className="text-accent text-sm font-bold tracking-[0.3em] uppercase mb-6">About Me</p>
+            <h2 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-10 leading-tight tracking-tight">
               Engineering <br/>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-yellow-200 to-accent">Excellence.</span>
             </h2>
-            <div className="space-y-6 text-gray-400 text-lg md:text-xl leading-relaxed">
+            <div className="space-y-6 text-gray-300 text-lg md:text-xl leading-relaxed">
               <p>
                 I don't just write code; I architect solutions. With a deep foundation in Java backend systems and a passion for modern frontend experiences, I bridge the gap between heavy data processing and beautiful user interfaces.
               </p>
               <p>
-                My philosophy is simple: technology should be powerful, reliable, and invisible to the user. Every line of code I write is aimed at delivering <strong className="text-white font-medium">business value</strong> and an <strong className="text-white font-medium">unforgettable user experience</strong>.
+                My philosophy is simple: technology should be powerful, reliable, and invisible to the user. Every line of code I write is aimed at delivering <strong className="text-white font-bold tracking-wide">business value</strong> and an <strong className="text-white font-bold tracking-wide">unforgettable user experience</strong>.
               </p>
             </div>
             
-            <div className="mt-12 flex gap-12 border-t border-white/10 pt-8">
+            <div className="mt-14 flex gap-16 border-t border-white/10 pt-10">
               <div>
-                <h4 className="text-4xl font-bold text-white mb-2">5+</h4>
-                <p className="text-sm text-gray-500 uppercase tracking-widest">Years Exp</p>
+                <h4 className="text-5xl font-bold text-white mb-2 drop-shadow-lg">5+</h4>
+                <p className="text-sm text-gray-400 font-bold uppercase tracking-[0.2em]">Years Exp</p>
               </div>
               <div>
-                <h4 className="text-4xl font-bold text-white mb-2">20+</h4>
-                <p className="text-sm text-gray-500 uppercase tracking-widest">Projects</p>
+                <h4 className="text-5xl font-bold text-white mb-2 drop-shadow-lg">20+</h4>
+                <p className="text-sm text-gray-400 font-bold uppercase tracking-[0.2em]">Projects</p>
               </div>
             </div>
           </motion.div>
@@ -53,7 +53,7 @@ export default function AboutSection() {
         {/* Grid Side */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 relative">
           {/* Abstract background glow behind grid */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-primary/5 blur-[100px] pointer-events-none rounded-full" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-primary/5 blur-[50px] md:blur-[100px] pointer-events-none rounded-full" />
           
           {skills.map((skill, index) => (
             <motion.div
@@ -62,7 +62,7 @@ export default function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-black/30 backdrop-blur-xl border border-white/5 rounded-2xl p-6 hover:border-accent/30 transition-all duration-300 group hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(0,0,0,0.5)]"
+              className="bg-black/30 backdrop-blur-md md:backdrop-blur-xl border border-white/5 rounded-2xl p-6 hover:border-accent/30 transition-all duration-300 group hover:-translate-y-1 md:hover:-translate-y-2 hover:shadow-[0_10px_20px_rgba(0,0,0,0.5)] md:hover:shadow-[0_15px_30px_rgba(0,0,0,0.5)]"
             >
               <div className="w-14 h-14 rounded-full bg-white/5 flex items-center justify-center mb-6 text-primary group-hover:text-accent group-hover:bg-accent/10 transition-colors duration-300">
                 {skill.icon}

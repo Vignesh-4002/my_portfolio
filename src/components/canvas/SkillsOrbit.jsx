@@ -2,12 +2,13 @@ import { useRef, useMemo, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { Sphere, MeshDistortMaterial, Trail, Float, Html } from '@react-three/drei';
 import * as THREE from 'three';
+import useDeviceDetect from '../../utils/useDeviceDetect';
 
 const skills = [
   "Java", "Spring Boot", "React", "Three.js", "Oracle SQL", "JavaScript", "Tailwind", "Selenium", "Git", "REST APIs"
 ];
 
-function SkillNode({ skill, radius, angle, speed, yOffset }) {
+function SkillNode({ skill, radius, angle, speed, yOffset, isMobile }) {
   const meshRef = useRef();
   const [hovered, setHovered] = useState(false);
 
@@ -20,7 +21,8 @@ function SkillNode({ skill, radius, angle, speed, yOffset }) {
       meshRef.current.position.y = yOffset + Math.sin(time * speed * 2 + angle) * 0.5;
     }
     
-    if (meshRef.current && hovered) {
+    // Disable hover scale effect on mobile to save CPU/GPU overhead
+    if (meshRef.current && hovered && !isMobile) {
       // Pulse effect on hover
       const scale = 1 + Math.sin(time * 5) * 0.1;
       meshRef.current.scale.set(scale, scale, scale);
@@ -30,13 +32,13 @@ function SkillNode({ skill, radius, angle, speed, yOffset }) {
   });
 
   return (
-    <Float speed={2} rotationIntensity={0.5} floatIntensity={0.5}>
+    <Float speed={isMobile ? 1 : 2} rotationIntensity={0.5} floatIntensity={0.5}>
       <mesh 
         ref={meshRef} 
-        onPointerOver={() => setHovered(true)} 
-        onPointerOut={() => setHovered(false)}
+        onPointerOver={() => !isMobile && setHovered(true)} 
+        onPointerOut={() => !isMobile && setHovered(false)}
       >
-        <sphereGeometry args={[0.3, 32, 32]} />
+        <sphereGeometry args={[0.3, isMobile ? 16 : 32, isMobile ? 16 : 32]} />
         <meshStandardMaterial 
           color={hovered ? "#00E5FF" : "#D4AF37"} 
           emissive={hovered ? "#00E5FF" : "#D4AF37"}
@@ -45,6 +47,7 @@ function SkillNode({ skill, radius, angle, speed, yOffset }) {
           metalness={0.8}
         />
         
+        {/* On mobile, either show all labels continuously or none, here we just keep them simple or disabled raycast */}
         <Html distanceFactor={10} position={[0, 0.5, 0]} center zIndexRange={[100, 0]} className={`transition-opacity duration-300 pointer-events-none ${hovered ? 'opacity-100' : 'opacity-0'}`}>
           <div className="px-3 py-1 bg-black/80 backdrop-blur-md border border-white/20 rounded-full text-white text-xs font-semibold whitespace-nowrap gold-glow">
             {skill}
@@ -57,6 +60,7 @@ function SkillNode({ skill, radius, angle, speed, yOffset }) {
 
 export default function SkillsOrbit({ position = [0, -10, -5] }) {
   const coreRef = useRef();
+  const { isMobile } = useDeviceDetect();
 
   useFrame((state) => {
     const time = state.clock.getElapsedTime();
@@ -69,13 +73,13 @@ export default function SkillsOrbit({ position = [0, -10, -5] }) {
   return (
     <group position={position}>
       {/* Center Energy Core */}
-      <Float speed={3} rotationIntensity={2} floatIntensity={2}>
-        <Sphere args={[1, 64, 64]} ref={coreRef}>
+      <Float speed={isMobile ? 1.5 : 3} rotationIntensity={isMobile ? 1 : 2} floatIntensity={isMobile ? 1 : 2}>
+        <Sphere args={[1, isMobile ? 32 : 64, isMobile ? 32 : 64]} ref={coreRef}>
           <MeshDistortMaterial
             color="#050505"
             attach="material"
-            distort={0.5}
-            speed={3}
+            distort={isMobile ? 0.25 : 0.5}
+            speed={isMobile ? 1.5 : 3}
             roughness={0.1}
             metalness={0.9}
             emissive="#D4AF37"
@@ -99,6 +103,7 @@ export default function SkillsOrbit({ position = [0, -10, -5] }) {
             angle={angle} 
             speed={speed} 
             yOffset={yOffset} 
+            isMobile={isMobile}
           />
         );
       })}

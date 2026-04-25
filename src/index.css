@@ -10,15 +10,51 @@
 
 @layer utilities {
   .glass-panel {
-    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.36)];
+    @apply bg-white/5 backdrop-blur-sm md:backdrop-blur-md border border-white/10 rounded-2xl shadow-[0_4px_16px_0_rgba(0,0,0,0.36)] md:shadow-[0_8px_32px_0_rgba(0,0,0,0.36)];
   }
   
   .text-glow {
-    text-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+  }
+  
+  @screen md {
+    .text-glow {
+      text-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+    }
   }
 
   .gold-glow {
-    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+  }
+
+  @screen md {
+    .gold-glow {
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+    }
+  }
+
+  /* Premium Microinteractions */
+  .btn-premium {
+    @apply relative px-8 py-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-full overflow-hidden transition-all duration-500 hover:bg-white/10 hover:border-accent/50 flex items-center justify-center gap-2 hover:-translate-y-1 hover:shadow-[0_10px_30px_-10px_rgba(0,229,255,0.4)];
+  }
+
+  .btn-premium::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 opacity-0 transition-opacity duration-500;
+  }
+  .btn-premium:hover::before {
+    @apply opacity-100;
+  }
+
+  .link-sweep {
+    @apply relative inline-block text-white transition-colors hover:text-accent font-medium pb-1;
+  }
+  .link-sweep::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-[1px] bg-accent scale-x-0 origin-right transition-transform duration-300 ease-out;
+  }
+  .link-sweep:hover::after {
+    @apply scale-x-100 origin-left;
   }
 }
 

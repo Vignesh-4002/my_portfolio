@@ -2,14 +2,17 @@ import { useRef, useMemo } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Sphere, MeshDistortMaterial, Float, Points, PointMaterial } from '@react-three/drei';
 import * as THREE from 'three';
+import useDeviceDetect from '../../utils/useDeviceDetect';
 
 export default function HeroScene() {
   const sphereRef = useRef();
   const particlesRef = useRef();
   const { viewport, mouse } = useThree();
+  const { isMobile, isTablet } = useDeviceDetect();
 
-  // Create particles
-  const particlesCount = 1000;
+  // Reduce particle count on mobile/tablet to maintain high FPS
+  const particlesCount = isMobile ? 300 : isTablet ? 600 : 1000;
+  
   const positions = useMemo(() => {
     const positions = new Float32Array(particlesCount * 3);
     for (let i = 0; i < particlesCount; i++) {
@@ -29,8 +32,8 @@ export default function HeroScene() {
       sphereRef.current.rotation.y = time * 0.3;
     }
 
-    // Parallax effect based on mouse
-    if (particlesRef.current) {
+    // Parallax effect based on mouse (only on desktop/tablet for better performance)
+    if (particlesRef.current && !isMobile) {
       particlesRef.current.rotation.x = -mouse.y * 0.1;
       particlesRef.current.rotation.y = mouse.x * 0.1;
     }
@@ -42,13 +45,21 @@ export default function HeroScene() {
       <directionalLight position={[5, 5, 5]} intensity={1} color="#D4AF37" />
       <pointLight position={[-5, -5, -5]} intensity={2} color="#00E5FF" />
       
-      <Float speed={1.5} rotationIntensity={1} floatIntensity={2}>
-        <Sphere args={[1.5, 64, 64]} ref={sphereRef} position={[0, 0, 0]}>
+      <Float 
+        speed={isMobile ? 0.8 : 1.5} 
+        rotationIntensity={isMobile ? 0.5 : 1} 
+        floatIntensity={isMobile ? 1 : 2}
+      >
+        <Sphere 
+          args={[1.5, isMobile ? 32 : 64, isMobile ? 32 : 64]} 
+          ref={sphereRef} 
+          position={[0, 0, 0]}
+        >
           <MeshDistortMaterial
             color="#050505"
             attach="material"
-            distort={0.4}
-            speed={2}
+            distort={isMobile ? 0.2 : 0.4}
+            speed={isMobile ? 1 : 2}
             roughness={0.2}
             metalness={0.8}
             emissive="#00E5FF"
@@ -61,7 +72,7 @@ export default function HeroScene() {
         <PointMaterial
           transparent
           color="#D4AF37"
-          size={0.03}
+          size={isMobile ? 0.05 : 0.03}
           sizeAttenuation={true}
           depthWrite={false}
           blending={THREE.AdditiveBlending}

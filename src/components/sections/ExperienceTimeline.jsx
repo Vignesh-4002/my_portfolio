@@ -20,13 +20,14 @@ export default function ExperienceTimeline() {
     <section ref={containerRef} className="w-full min-h-screen py-32 px-4 md:px-20 flex flex-col justify-center items-center relative z-10">
       <div className="max-w-4xl w-full">
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
           className="mb-24 text-center"
         >
-          <p className="text-primary text-sm font-bold tracking-[0.2em] uppercase mb-4">Experience</p>
-          <h2 className="font-display text-5xl md:text-7xl font-bold">
+          <p className="text-primary text-sm font-bold tracking-[0.3em] uppercase mb-6">Experience</p>
+          <h2 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight">
             My <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-blue-500">Journey</span>
           </h2>
         </motion.div>
